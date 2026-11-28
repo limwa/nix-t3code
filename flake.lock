@@ -62,11 +62,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1750097467,
-        "narHash": "sha256-/znllFZ9KtlGSUUALds+ziBuRZa553PFyG0PH1wxkSM=",
+        "lastModified": 1795897927,
+        "narHash": "sha256-GQOeRcYyF8AwDQbdTknjMU9z//NJIUhANJLmhMoQf8k=",
         "owner": "limwa",
         "repo": "nix-flake-utils",
-        "rev": "be2d710203df176f33482c8b335d93b421e05d3b",
+        "rev": "ae7ab02d6c1cef9679447504560251c02c239f6a",
         "type": "github"
       },
       "original": {
