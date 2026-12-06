@@ -46,7 +46,7 @@ stdenv.mkDerivation (
   in
   {
     pname = "t3code-nightly-unwrapped";
-    version = "0.1.14-nightly.20261205.5748";
+    version = "0.1.15-nightly.20261206.5825";
 
     strictDeps = true;
     __structuredAttrs = true;
@@ -55,7 +55,7 @@ stdenv.mkDerivation (
       owner = "pingdotgg";
       repo = "t3code";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-hy5kfUzPWCKbHz2WSGH8FCzH4Z2HVIvg6gss2bRhmnU=";
+      hash = "sha256-U/F00poUFkY9sRHPX/51Ec91NI6SbcA5F3kVNKM+6O0=";
     };
 
     patches = [
@@ -64,10 +64,6 @@ stdenv.mkDerivation (
     ];
 
     postPatch = ''
-      substituteInPlace apps/web/vite.config.ts \
-        --replace-fail 'const host = explicitHost || "localhost";' \
-                       'const host = explicitHost || "127.0.0.1";'
-
       mkdir -p .generated/third-party-licenses/spdx/v3.28.0
       cp ${spdx-license-list-data.json}/json/details/*.json \
         .generated/third-party-licenses/spdx/v3.28.0
@@ -125,7 +121,7 @@ stdenv.mkDerivation (
         ;
 
       fetcherVersion = 5;
-      hash = "sha256-gWFTupEN9/uN31rCYbubO/w8bJpoOVsArlu0+48dsGI=";
+      hash = "sha256-HvjxL0wEpFsm0V9aWNeg8iIu2+xfRe7sCG+adt6PTxw=";
     };
 
     preBuild = ''
