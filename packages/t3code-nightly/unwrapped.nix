@@ -205,6 +205,13 @@ stdenv.mkDerivation (
         native/browser-secret/build/${stdenv.hostPlatform.node.arch}/t3-browser-secret \
         "$out"/libexec/t3code-resources/browser-secret/t3-browser-secret
 
+      # koffi's prebuilt glibc binary links against libstdc++, which isn't on
+      # the default search path. Patch only that binary since dontPatchELF is
+      # set for the vendored tree.
+      find "$out"/libexec/t3code \
+        -path '*/@koromix/koffi-linux-*/linux_*/koffi.node' \
+        -exec patchelf --add-rpath ${lib.getLib stdenv.cc.cc}/lib {} +
+
       # Run in Electron's packaged mode. The shared Electron's resources
       # directory is its own, so point the app at ours instead.
       desktopWrapperArgs+=(

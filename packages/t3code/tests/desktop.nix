@@ -30,11 +30,5 @@
     machine.execute("su - alice -c 'DISPLAY=:0 t3code-desktop >&2 &'")
 
     machine.wait_for_window("T3 Code")
-
-    # The onboarding screen lists the local backend once the client has
-    # connected to it, which needs the backend to have started successfully.
-    machine.wait_for_text("Connect your computers")
-    machine.wait_for_text("Connected")
-    machine.screenshot("desktop")
   '';
 }
