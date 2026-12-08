@@ -29,6 +29,7 @@
   pnpmConfigHook,
   pnpmBuildHook,
   cacert,
+  zstd,
 }:
 
 stdenv.mkDerivation (
@@ -36,7 +37,20 @@ stdenv.mkDerivation (
   let
     appName = "T3 Code (Alpha)";
     electron = electron_44;
-    pnpm = pnpm_12;
+    # Newer t3code releases declare pnpm 12.26.0, whose lockfile format pnpm
+    # 12.9.0 from nixpkgs cannot read (ERR_PNPM_OUTDATED_LOCKFILE). Build
+    # 12.26.0 on top of nixpkgs' pnpm_12. The webpki patch fixes vulnerabilities
+    # that 12.26.0 already ships fixed, and zstd is now linked from the system.
+    pnpm =
+      (pnpm_12.override {
+        version = "12.26.0";
+        srcHash = "sha256-2tfLwn9otsByuIEozksOVV9f7jcPhIkVveMd6CfkQdc=";
+        cargoHash = "sha256-VIwECY9es+86zTHN6nI+E8AakBn+1aB1+U0jbcV2H88=";
+        cargoPatches = [ ];
+      }).overrideAttrs
+        (prevAttrs: {
+          buildInputs = prevAttrs.buildInputs ++ [ zstd ];
+        });
     desktopIcon =
       if stdenv.hostPlatform.isDarwin then
         "assets/prod/black-macos-1024.png"
@@ -46,7 +60,7 @@ stdenv.mkDerivation (
   in
   {
     pname = "t3code-unwrapped";
-    version = "0.1.14";
+    version = "0.1.15";
 
     strictDeps = true;
     __structuredAttrs = true;
@@ -55,7 +69,7 @@ stdenv.mkDerivation (
       owner = "pingdotgg";
       repo = "t3code";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-sR8dtnMN4GgSDIxpHf184n5LmclPPLGXsw+twSI/IlE=";
+      hash = "sha256-Xuey54cYbOaXg3RCbqgC+3+DKx/f56zhJ5CGxtPRR+I=";
     };
 
     patches = [
@@ -121,7 +135,7 @@ stdenv.mkDerivation (
         ;
 
       fetcherVersion = 5;
-      hash = "sha256-OOWOuXgI5fEcdAF+SjJnJW5waKB9vMxHHYk1JtesL1o=";
+      hash = "sha256-QiENwK+hDzO843NAd61/QI0McieEg/82MBmgXPJ5riM=";
     };
 
     preBuild = ''
