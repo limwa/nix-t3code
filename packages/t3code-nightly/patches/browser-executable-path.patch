@@ -7,8 +7,8 @@ index a93c06e8003c5..f541eb8ccb463 100644
 --- a/apps/server/src/preview/PreviewBrowser.ts
 +++ b/apps/server/src/preview/PreviewBrowser.ts
 @@ -1,4 +1,4 @@
--// @effect-diagnostics nodeBuiltinImport:off - Effect has no incremental digest.
-+// @effect-diagnostics nodeBuiltinImport:off - Effect has no incremental digest or execute-access check.
+-// oxlint-disable effecttsgo/node-builtin-import -- Effect has no incremental digest.
++// oxlint-disable effecttsgo/node-builtin-import -- Effect has no incremental digest or execute-access check.
  import * as EffectNodeStream from "@effect/platform-node/NodeStream";
  import * as HostProcess from "@t3tools/shared/HostProcess";
  import * as Cause from "effect/Cause";
