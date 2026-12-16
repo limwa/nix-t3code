@@ -39,8 +39,9 @@ stdenv.mkDerivation (
     electron = electron_44;
     # Newer t3code releases declare pnpm 12.26.0, whose lockfile format pnpm
     # 12.9.0 from nixpkgs cannot read (ERR_PNPM_OUTDATED_LOCKFILE). Build
-    # 12.26.0 on top of nixpkgs' pnpm_12. The webpki patch fixes vulnerabilities
-    # that 12.26.0 already ships fixed, and zstd is now linked from the system.
+    # 12.26.0 on top of nixpkgs' pnpm_12. The webpki and source patches fix
+    # vulnerabilities that 12.26.0 already ships fixed, and zstd is now linked
+    # from the system.
     pnpm =
       (pnpm_12.override {
         version = "12.26.0";
@@ -49,6 +50,7 @@ stdenv.mkDerivation (
         cargoPatches = [ ];
       }).overrideAttrs
         (prevAttrs: {
+          patches = [ ];
           buildInputs = prevAttrs.buildInputs ++ [ zstd ];
         });
     desktopIcon =
