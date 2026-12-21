@@ -62,7 +62,7 @@ stdenv.mkDerivation (
   in
   {
     pname = "t3code-nightly-unwrapped";
-    version = "0.1.18-nightly.20261220.6533";
+    version = "0.1.18-nightly.20261220.6546";
 
     strictDeps = true;
     __structuredAttrs = true;
@@ -71,7 +71,7 @@ stdenv.mkDerivation (
       owner = "pingdotgg";
       repo = "t3code";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-sSeie0lMmjBBrk30C3rJ49lAWHU4jfTu3TfBpo0hnmk=";
+      hash = "sha256-d2gvt9KAwPtJiGvIw41JRJSjPCXLQBcsSq3TtrHIG2w=";
     };
 
     patches = [
