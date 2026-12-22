@@ -62,7 +62,7 @@ stdenv.mkDerivation (
   in
   {
     pname = "t3code-nightly-unwrapped";
-    version = "0.1.18-nightly.20261222.6600";
+    version = "0.1.18-nightly.20261222.6614";
 
     strictDeps = true;
     __structuredAttrs = true;
@@ -71,7 +71,7 @@ stdenv.mkDerivation (
       owner = "pingdotgg";
       repo = "t3code";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-zdelQOLPiovk/9DTq3RaEe/N3pEBM6jApByA1IZMUZo=";
+      hash = "sha256-PTIj59mL9C1RIubJ+7HOWmWXvsOXEbcqrI99aUxU78A=";
     };
 
     patches = [
@@ -137,7 +137,7 @@ stdenv.mkDerivation (
         ;
 
       fetcherVersion = 5;
-      hash = "sha256-fqVCGNWs65sKbWOyyptFm7EXVzpYsz25HswRgj6vS2k=";
+      hash = "sha256-2G80s+R7995zCAy0qZQwiL2DI7vYLZRbrTLKaUM5eZY=";
     };
 
     preBuild = ''
